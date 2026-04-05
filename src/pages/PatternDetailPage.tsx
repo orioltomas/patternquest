@@ -1,7 +1,7 @@
 import React from 'react';
 import { getPatternById } from '@/data/patterns';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { CategoryBadge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
 interface PatternDetailPageProps {
   patternId: string;
@@ -19,7 +19,7 @@ export const PatternDetailPage: React.FC<PatternDetailPageProps> = ({ patternId,
         <Button variant="ghost" size="sm" onClick={() => onNavigate('home')}>Inici</Button>
       </div>
 
-      <div style={{ marginBottom: '1rem' }}><Badge category={pattern.category} /></div>
+      <div style={{ marginBottom: '1rem' }}><CategoryBadge category={pattern.category} /></div>
       <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem', fontWeight: 800, marginBottom: '0.75rem' }}>
         {pattern.name}
       </h1>

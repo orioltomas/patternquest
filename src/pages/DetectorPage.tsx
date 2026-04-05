@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useDetector } from '@/hooks/useDetector';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { CategoryBadge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
 interface DetectorPageProps { onNavigate: (page: string) => void; }
 
@@ -66,7 +66,7 @@ export const DetectorPage: React.FC<DetectorPageProps> = ({ onNavigate }) => {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.1rem' }}>{pattern.name}</span>
-                    <Badge category={pattern.category} />
+                    <CategoryBadge category={pattern.category} />
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                     Confiança: <span style={{ color: confidence > 0.5 ? 'var(--green)' : 'var(--amber)', fontWeight: 600 }}>

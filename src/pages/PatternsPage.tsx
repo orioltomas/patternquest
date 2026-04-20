@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { patterns } from '@/data/patterns';
 import { PatternCategory } from '@/types';
-import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
+import { CategoryBadge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
 interface PatternsPageProps { onNavigate: (page: string) => void; }
 
@@ -49,7 +49,7 @@ export const PatternsPage: React.FC<PatternsPageProps> = ({ onNavigate }) => {
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-active)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-card-hover)'; }}
           onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border)'; (e.currentTarget as HTMLElement).style.background = 'var(--bg-card)'; }}
           >
-            <div style={{ marginBottom: '0.6rem' }}><Badge category={p.category} /></div>
+            <div style={{ marginBottom: '0.6rem' }}><CategoryBadge category={p.category} /></div>
             <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.5rem' }}>{p.name}</div>
             <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{p.summary}</div>
           </button>
